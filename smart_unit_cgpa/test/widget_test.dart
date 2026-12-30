@@ -1,23 +1,23 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:smart_unit_cgpa/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Smart Calculator displays both calculator tabs',
+      (WidgetTester tester) async {
     await tester.pumpWidget(const SmartCalculatorApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Smart Unit & CGPA Calculator'), findsOneWidget);
+    expect(find.text('Unit Converter'), findsOneWidget);
+    expect(find.text('CGPA Calculator'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('CGPA Calculator tab can be opened',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const SmartCalculatorApp());
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.text('CGPA Calculator'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CGPACalculatorScreen), findsOneWidget);
   });
 }
